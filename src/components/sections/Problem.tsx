@@ -25,22 +25,24 @@ export function Problem() {
   ]
 
   return (
-    <section className="py-20 bg-background">
+    <section className="py-24 bg-background">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">
+        <div className="text-center mb-20">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-6">
             Still Struggling to Fill Your Sales Calendar?
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-primary/70 text-lg max-w-2xl mx-auto font-medium">
             Referrals are great, but they aren't a growth strategy. If you face these challenges, you're missing out on millions in potential revenue.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {problems.map((problem, index) => (
-            <div key={index} className="bg-white p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow">
-              <problem.icon className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-bold mb-3">{problem.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{problem.description}</p>
+            <div key={index} className="bg-white p-10 rounded-2xl border-2 border-primary/5 shadow-sm hover:border-accent/30 hover:shadow-xl transition-all duration-300">
+              <div className="bg-primary/5 w-16 h-16 rounded-xl flex items-center justify-center mb-8">
+                <problem.icon className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-bold text-primary mb-4">{problem.title}</h3>
+              <p className="text-primary/60 leading-relaxed font-medium">{problem.description}</p>
             </div>
           ))}
         </div>
