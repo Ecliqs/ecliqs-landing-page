@@ -1,0 +1,29 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "founder-portrait",
+      "description": "Professional portrait of the founder",
+      "imageUrl": "https://picsum.photos/seed/ecliqs-founder/400/400",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "case-study-fmcg",
+      "description": "B2B FMCG product display",
+      "imageUrl": "https://picsum.photos/seed/fmcg-b2b/600/400",
+      "imageHint": "distribution warehouse"
+    },
+    {
+      "id": "case-study-global",
+      "description": "Global business landscape",
+      "imageUrl": "https://picsum.photos/seed/global-b2b/600/400",
+      "imageHint": "modern skyline"
+    },
+    {
+      "id": "case-study-restaurant",
+      "description": "Tech-enabled restaurant kitchen",
+      "imageUrl": "https://picsum.photos/seed/restaurant-tech/600/400",
+      "imageHint": "professional kitchen"
+    }
+  ]
+}
