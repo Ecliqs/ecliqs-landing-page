@@ -7,21 +7,14 @@ interface LogoProps {
 
 export function Logo({ className, showTagline = false }: LogoProps) {
   return (
-    <div className={cn("flex flex-col items-start group", className)}>
-      <div className="flex items-center leading-none select-none">
-        <div className="relative flex items-center">
-          <span className="text-[1.3em] font-black text-accent transform -rotate-12 inline-block">e</span>
-          <div className="w-px h-8 bg-border mx-2 opacity-50 hidden sm:block" />
-          <span className="text-[1.1em] font-extrabold text-primary tracking-tighter flex items-center">
-            CLIQS
-            <div className="ml-1 flex items-center">
-              <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            </div>
-          </span>
-        </div>
+    <div className={cn("flex flex-col items-start select-none", className)}>
+      <div className="flex items-center gap-1">
+        <span className="text-3xl font-black text-accent leading-none">e</span>
+        <span className="text-2xl font-black text-primary tracking-tighter leading-none">CLIQS</span>
+        <div className="h-1.5 w-1.5 rounded-full bg-accent mt-auto mb-1 animate-pulse" />
       </div>
       {showTagline && (
-        <span className="text-[0.42em] italic font-semibold text-primary/80 mt-1 uppercase tracking-[0.2em] ml-1">
+        <span className="text-[10px] font-bold text-primary/70 uppercase tracking-[0.25em] mt-1 ml-0.5">
           Building brands digitally!
         </span>
       )}
