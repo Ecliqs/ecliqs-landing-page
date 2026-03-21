@@ -1,55 +1,87 @@
+"use client"
+
+import * as React from "react"
 import { Quote } from "lucide-react"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import { Card, CardContent } from "@/components/ui/card"
+import Autoplay from "embla-carousel-autoplay"
 
 export function Testimonials() {
   const testimonials = [
     {
-      name: "Siddharth K.",
-      company: "Supply Chain Solutions",
-      role: "CEO",
-      text: "Working with e-Cliqs has been a game-changer. Our B2B outreach used to be scattered, but now we have a dedicated system that delivers high-quality meetings month after month.",
-    },
-    {
-      name: "Priya Varma",
-      company: "Fintech Global",
+      name: "Praveen Reddy",
+      company: "Maa Booking",
       role: "Founder",
-      text: "The e-Cliqs team doesn't just send leads; they send the right leads. We've seen a 40% increase in our qualified sales pipeline within the first 90 days of engagement.",
+      text: "We partnered with Ecliqs Consulting for SEO and Meta Ads, and the results were excellent. Mudita and her team were professional, responsive, and really understood our goals. Our website wasn’t visible on Google initially, but within a few months, it started ranking on top for most keywords. Their ad strategy helped us scale up to 6x efficiently.",
     },
     {
-      name: "Mark Thompson",
-      company: "SaaS Dynamics",
-      role: "Head of Marketing",
-      text: "Authenticity and predictability. Those are the two words I'd use for e-Cliqs. They deep-dive into the ICP and deliver results that actually impact the bottom line.",
+      name: "Tanvi Chopra",
+      company: "Slate Ventures",
+      role: "Founder",
+      text: "Before working with Ecliqs we didn't have a clear strategy for our social media goals but they helped us realize the value and ROI of a smart social media plan. They've us articulate our ‘brand voice’ and better identify who our audience is. What we loved about Ecliqs is that they don’t just do what we ask verbatim. They ask questions to get to the root of our goals, offering direction and a proactive strategy. They have worked with us in a way that we can truly call them a partner because they have become an extension of our team",
+    },
+    {
+      name: "Kanika Jain",
+      company: "Ikaanya",
+      role: "Founder",
+      text: "Doing paid ads and SEO with them for more than a year now. Very professional. I am very happy with the team. Very knowledgeable. We are getting great returns.",
     },
   ]
 
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: true })
+  )
+
   return (
-    <section className="py-24 bg-background overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section className="py-24 bg-primary/[0.02] relative overflow-hidden">
+      <div className="container mx-auto px-6 max-w-5xl">
         <div className="text-center mb-16">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">What Our Partners Say</h2>
-          <div className="w-24 h-1.5 bg-accent mx-auto rounded-full" />
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">Client Love & Success Stories</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Hear from the founders and CXOs who have scaled their businesses with our lead generation systems.
+          </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <div key={index} className="bg-white p-10 rounded-2xl border border-border shadow-sm flex flex-col justify-between hover:shadow-xl transition-shadow duration-300 relative group">
-              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                <Quote className="h-20 w-20 text-accent rotate-180" />
-              </div>
-              <div className="relative z-10">
-                <Quote className="h-8 w-8 text-accent mb-6" />
-                <p className="text-lg text-foreground italic mb-10 leading-relaxed font-medium">
-                  "{testimonial.text}"
-                </p>
-              </div>
-              <div className="relative z-10 pt-6 border-t border-border/50">
-                <p className="font-bold text-primary text-xl">{testimonial.name}</p>
-                <p className="text-sm font-semibold text-accent uppercase tracking-wider mt-1">
-                  {testimonial.role}, {testimonial.company}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+
+        <Carousel
+          plugins={[plugin.current]}
+          className="w-full"
+          onMouseEnter={plugin.current.stop}
+          onMouseLeave={plugin.current.reset}
+        >
+          <CarouselContent>
+            {testimonials.map((testimonial, index) => (
+              <CarouselItem key={index}>
+                <div className="p-1">
+                  <Card className="border-none shadow-none bg-transparent">
+                    <CardContent className="flex flex-col items-center text-center p-6 md:p-12">
+                      <Quote className="h-12 w-12 text-accent/20 mb-8" />
+                      <p className="text-xl md:text-2xl font-medium text-foreground italic leading-relaxed mb-10">
+                        "{testimonial.text}"
+                      </p>
+                      <div className="pt-6 border-t border-border/50 w-24 mb-6" />
+                      <div>
+                        <p className="font-bold text-primary text-xl">{testimonial.name}</p>
+                        <p className="text-sm font-semibold text-accent uppercase tracking-widest mt-1">
+                          {testimonial.role}, {testimonial.company}
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="hidden md:block">
+            <CarouselPrevious className="-left-12 border-primary/20 hover:bg-primary/5" />
+            <CarouselNext className="-right-12 border-primary/20 hover:bg-primary/5" />
+          </div>
+        </Carousel>
       </div>
     </section>
   )
